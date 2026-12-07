@@ -9438,6 +9438,28 @@ textarea.form-control {
 .contact-section .contact-form {
   width: 100%; }
 
+/* Google Maps Container */
+.contact-section .map-container {
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+    position: relative;
+}
+
+.contact-section .map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    .contact-section .map-container {
+        height: 350px;
+    }
+  }
+
 .block-9 .form-control {
   outline: none !important;
   -webkit-box-shadow: none !important;
@@ -9570,26 +9592,3 @@ textarea.form-control {
   100% {
     stroke-dasharray: 89, 200;
     stroke-dashoffset: -136px; } }
-
-
-/* Google Maps Container */
-.contact-section .map-container {
-    width: 100%;
-    height: 500px;
-    overflow: hidden;
-    position: relative;
-}
-
-.contact-section .map-container iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-}
-
-/* Responsive Mobile */
-@media (max-width: 768px) {
-    .contact-section .map-container {
-        height: 350px;
-    }
-  }
