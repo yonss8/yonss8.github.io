@@ -9159,6 +9159,36 @@ textarea.form-control {
         -ms-transform: translateY(0);
         transform: translateY(0); }
 
+        .testimony-section {
+          background: #1e1e1e;
+          padding: 50px 0;
+        }
+        
+        .testimony-section .heading-section {
+          color: #fff;
+          margin-bottom: 20px;
+        }
+        
+        .testimony-section .heading-section h2 {
+          font-size: 36px;
+          font-weight: bold;
+          margin-bottom: 20px;
+        }
+        
+        .testimony-section .heading-section p {
+          font-size: 16px;
+          line-height: 1.8;
+        }
+        
+        .testimony-section .testimony-img-large {
+          width: 100%;
+          height: 400px;
+          background-size: cover;
+          background-position: center;
+          border-radius: 8px; 
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
         
 .scroll-container {
   display: flex;
@@ -9175,6 +9205,37 @@ textarea.form-control {
   align-items: center;
 }
 
+.testimony-section {
+  background: #1e1e1e;
+  padding: 50px 0;
+}
+
+.testimony-section .heading-section {
+  color: #fff;
+}
+
+.testimony-section .heading-section h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+  color: white;
+  text-align: center;
+  margin-left: -10%;
+}
+
+.testimony-section .heading-section p {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.testimony-img-large {
+  width: 100%;
+  height: 400px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
 .scroll-container::-webkit-scrollbar {
   height: 8px;
 }
@@ -9183,6 +9244,73 @@ textarea.form-control {
   background: rgba(255, 255, 255, 0.5);
   border-radius: 4px;
 }
+
+
+
+      @media (min-width: 992px) {
+        .testimony-section .owl-nav .owl-next {
+          right: 0 !important; } }
+      .testimony-section .owl-nav .owl-next:hover, .testimony-section .owl-nav .owl-next:focus {
+        background: #000000 !important;
+        outline: none !important; }
+        .testimony-section .owl-nav .owl-next:hover span:before, .testimony-section .owl-nav .owl-next:focus span:before {
+          font-size: 24px;
+          margin-top: 7px;
+          color: #fff; }
+  .testimony-section .owl-dots {
+    text-align: left; }
+    .testimony-section .owl-dots .owl-dot {
+      width: 10px;
+      height: 10px;
+      margin: 5px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3); }
+      .testimony-section .owl-dots .owl-dot.active {
+        background: #fff; }
+
+.testimony-wrap {
+  display: block;
+  position: relative;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 20px; }
+  .testimony-wrap .user-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    position: relative;
+    background-position: top center; }
+    .testimony-wrap .user-img .quote {
+      position: absolute;
+      bottom: -10px;
+      right: 0;
+      width: 40px;
+      height: 40px;
+      background: #fdcb6e;
+      -webkit-border-radius: 50%;
+      -moz-border-radius: 50%;
+      -ms-border-radius: 50%;
+      border-radius: 50%; }
+      .testimony-wrap .user-img .quote i {
+        color: #fff; }
+  .testimony-wrap .text {
+    padding-top: 6em;
+    margin-top: -65px;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    -ms-border-radius: 4px;
+    border-radius: 4px; }
+  .testimony-wrap p {
+    font-family: "Lora", serif;
+    text-align: justify; }
+  .testimony-wrap .name {
+    font-weight: 400;
+    margin-bottom: 0;
+    color: #fff;
+    font-weight: 800;
+    font-size: 20px; }
+  .testimony-wrap .position {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.8); }
 
 @media (max-width: 767.98px) {
   .about-image {
@@ -9309,29 +9437,6 @@ textarea.form-control {
 
 .contact-section .contact-form {
   width: 100%; }
-
-
-/* Google Maps Container */
-.contact-section .map-container {
-    width: 100%;
-    height: 500px;
-    overflow: hidden;
-    position: relative;
-}
-
-.contact-section .map-container iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-}
-
-/* Responsive Mobile */
-@media (max-width: 768px) {
-    .contact-section .map-container {
-        height: 350px;
-    }
-}
 
 .block-9 .form-control {
   outline: none !important;
