@@ -332,88 +332,258 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+/* =====================================
+   NEON PARTICLE TRAIL CURSOR
+===================================== */
 
-/* =================================
-   CUSTOM CURSOR - DESKTOP ONLY
-================================= */
-
-(function () {
-  const desktopCursor = window.matchMedia(
+(() => {
+  const finePointer = window.matchMedia(
     '(hover: hover) and (pointer: fine) and (min-width: 769px)'
   );
 
-  if (!desktopCursor.matches) return;
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  );
 
-  const dot = document.createElement('div');
-  const outline = document.createElement('div');
+  if (!finePointer.matches || reducedMotion.matches) return;
 
-  dot.className = 'cursor-dot';
-  outline.className = 'cursor-outline';
+  const canvas = document.createElement('canvas');
+  canvas.id = 'neon-cursor';
 
-  document.body.appendChild(dot);
-  document.body.appendChild(outline);
+  document.body.appendChild(canvas);
 
-  let mouseX = 0;
-  let mouseY = 0;
-  let outlineX = 0;
-  let outlineY = 0;
+  const ctx = canvas.getContext('2d');
 
-  document.addEventListener('mousemove', function (e) {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
+  let width, height, dpr;
 
-    dot.style.left = mouseX + 'px';
-    dot.style.top = mouseY + 'px';
+  const trail = [];
+  const shockwaves = [];
 
-    document.body.classList.add('cursor-ready');
-  });
+  const TRAIL_LIFE = 700;
+  const MAX_POINTS = 100;
 
-  function animateCursor() {
-    outlineX += (mouseX - outlineX) * 0.15;
-    outlineY += (mouseY - outlineY) * 0.15;
+  let mouse = {
+    x: -100,
+    y: -100,
+    active: false
+  };
 
-    outline.style.left = outlineX + 'px';
-    outline.style.top = outlineY + 'px';
+  // Canvas setup
+  function resizeCanvas() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    requestAnimationFrame(animateCursor);
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  animateCursor();
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
 
-  // Hover interaction
-  const hoverElements = 'a, button, .services, .portfolio-wrap, img';
+  // Mouse movement
+  window.addEventListener('pointermove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+    mouse.active = true;
 
-  document.addEventListener('mouseover', function (e) {
-    if (e.target.closest(hoverElements)) {
-      document.body.classList.add('cursor-hover');
+    const last = trail[trail.length - 1];
+
+    if (!last) {
+      trail.push({
+        x: mouse.x,
+        y: mouse.y,
+        time: performance.now()
+      });
+      return;
+    }
+
+    const distance = Math.hypot(
+      mouse.x - last.x,
+      mouse.y - last.y
+    );
+
+    // Smooth interpolation for fast mouse movement
+    const steps = Math.min(
+      Math.ceil(distance / 5),
+      12
+    );
+
+    for (let i = 1; i <= steps; i++) {
+      const progress = i / steps;
+
+      trail.push({
+        x: last.x + (mouse.x - last.x) * progress,
+        y: last.y + (mouse.y - last.y) * progress,
+        time: performance.now()
+      });
+    }
+
+    if (trail.length > MAX_POINTS) {
+      trail.splice(0, trail.length - MAX_POINTS);
     }
   });
 
-  document.addEventListener('mouseout', function (e) {
-    if (
-      e.target.closest(hoverElements) &&
-      !e.relatedTarget?.closest(hoverElements)
+  // Click shockwave
+  window.addEventListener('pointerdown', (e) => {
+    shockwaves.push({
+      x: e.clientX,
+      y: e.clientY,
+      radius: 2,
+      alpha: 1,
+      time: performance.now()
+    });
+  });
+
+  // Draw neon trail
+  function drawTrail(now) {
+    for (let i = 1; i < trail.length; i++) {
+      const p1 = trail[i - 1];
+      const p2 = trail[i];
+
+      const age = now - p2.time;
+      const life = Math.max(0, 1 - age / TRAIL_LIFE);
+
+      if (life <= 0) continue;
+
+      const progress = i / trail.length;
+
+      const lineWidth = 0.5 + progress * 2.2;
+
+      // Purple / blue outer glow
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      ctx.strokeStyle =
+        `rgba(145, 105, 255, ${life * 0.8})`;
+
+      ctx.lineWidth = lineWidth + 3;
+      ctx.shadowColor = '#9274ff';
+      ctx.shadowBlur = 18;
+
+      ctx.stroke();
+
+      // Blue inner glow
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+
+      ctx.strokeStyle =
+        `rgba(100, 180, 255, ${life * 0.8})`;
+
+      ctx.lineWidth = lineWidth + 1;
+      ctx.shadowColor = '#65baff';
+      ctx.shadowBlur = 10;
+
+      ctx.stroke();
+
+      // Bright white center
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+
+      ctx.strokeStyle =
+        `rgba(255, 255, 255, ${life})`;
+
+      ctx.lineWidth = lineWidth * 0.65;
+      ctx.shadowColor = '#ffffff';
+      ctx.shadowBlur = 8;
+
+      ctx.stroke();
+    }
+
+    ctx.shadowBlur = 0;
+
+    // Glowing mouse tip
+    if (mouse.active) {
+      const glow = ctx.createRadialGradient(
+        mouse.x, mouse.y, 0,
+        mouse.x, mouse.y, 18
+      );
+
+      glow.addColorStop(0, 'rgba(255,255,255,0.95)');
+      glow.addColorStop(0.2, 'rgba(170,140,255,0.7)');
+      glow.addColorStop(0.5, 'rgba(100,150,255,0.2)');
+      glow.addColorStop(1, 'rgba(100,150,255,0)');
+
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(mouse.x, mouse.y, 18, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Click ripple animation
+  function drawShockwaves(now) {
+    for (let i = shockwaves.length - 1; i >= 0; i--) {
+      const wave = shockwaves[i];
+
+      const elapsed = now - wave.time;
+      const progress = elapsed / 650;
+
+      if (progress >= 1) {
+        shockwaves.splice(i, 1);
+        continue;
+      }
+
+      const radius = 35 * progress;
+      const alpha = 1 - progress;
+
+      ctx.beginPath();
+      ctx.arc(
+        wave.x,
+        wave.y,
+        radius,
+        0,
+        Math.PI * 2
+      );
+
+      ctx.strokeStyle =
+        `rgba(190, 160, 255, ${alpha})`;
+
+      ctx.lineWidth = 2 * alpha;
+      ctx.shadowColor = '#a78bff';
+      ctx.shadowBlur = 15;
+
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+    }
+  }
+
+  // Main animation loop
+  function animate(now) {
+    ctx.clearRect(0, 0, width, height);
+
+    // Remove expired trail points
+    while (
+      trail.length &&
+      now - trail[0].time > TRAIL_LIFE
     ) {
-      document.body.classList.remove('cursor-hover');
+      trail.shift();
     }
+
+    drawTrail(now);
+    drawShockwaves(now);
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+
+  // Hide trail when leaving the window
+  document.addEventListener('mouseleave', () => {
+    mouse.active = false;
   });
 
-  // Click interaction
-  document.addEventListener('mousedown', function () {
-    document.body.classList.add('cursor-click');
-  });
-
-  document.addEventListener('mouseup', function () {
-    document.body.classList.remove('cursor-click');
-  });
-
-  // Hide cursor when leaving browser window
-  document.addEventListener('mouseleave', function () {
-    document.body.classList.remove('cursor-ready');
-  });
-
-  document.addEventListener('mouseenter', function () {
-    document.body.classList.add('cursor-ready');
+  document.addEventListener('mouseenter', () => {
+    mouse.active = true;
   });
 
 })();
