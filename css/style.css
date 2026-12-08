@@ -9733,7 +9733,7 @@ img, video, iframe {
 
 
 /* =================================
-   CUSTOM CURSOR - DESKTOP ONLY
+   LIQUID BUBBLE CURSOR
 ================================= */
 
 @media (hover: hover) and (pointer: fine) and (min-width: 769px) {
@@ -9758,22 +9758,64 @@ img, video, iframe {
     opacity: 0;
   }
 
+  /* Titik pusat */
   .cursor-dot {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     background: #f96d00;
-    transition: transform .2s ease;
   }
 
+  /* Gelembung transparan */
   .cursor-outline {
-    width: 35px;
-    height: 35px;
-    border: 1px solid #f96d00;
+    width: 32px;
+    height: 32px;
+
+    background:
+      radial-gradient(
+        circle at 30% 25%,
+        rgba(255,255,255,.8),
+        rgba(249,109,0,.16) 35%,
+        rgba(249,109,0,.05) 70%
+      );
+
+    border: 1px solid rgba(249,109,0,.55);
+
+    box-shadow:
+      inset 2px 2px 5px rgba(255,255,255,.65),
+      inset -2px -2px 5px rgba(249,109,0,.12),
+      0 0 12px rgba(249,109,0,.12);
+
+    backdrop-filter: blur(2px);
+
     transition:
-      width .3s ease,
-      height .3s ease,
-      background .3s ease,
-      border-color .3s ease;
+      width .35s cubic-bezier(.2,.8,.2,1),
+      height .35s cubic-bezier(.2,.8,.2,1),
+      background .35s ease,
+      border-radius .35s ease;
+  }
+
+  /* Pantulan cahaya gelembung */
+  .cursor-outline::before {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 5px;
+    top: 6px;
+    left: 7px;
+    background: rgba(255,255,255,.85);
+    border-radius: 50%;
+    filter: blur(1px);
+  }
+
+  .cursor-outline::after {
+    content: "";
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    bottom: 7px;
+    right: 7px;
+    background: rgba(255,255,255,.5);
+    border-radius: 50%;
   }
 
   body.cursor-ready .cursor-dot,
@@ -9781,19 +9823,22 @@ img, video, iframe {
     opacity: 1;
   }
 
+  /* Reaksi saat hover */
   body.cursor-hover .cursor-outline {
-    width: 55px;
-    height: 55px;
-    background: rgba(249, 109, 0, .12);
-    border-color: #f96d00;
+    width: 45px;
+    height: 45px;
+    background:
+      radial-gradient(
+        circle at 30% 25%,
+        rgba(255,255,255,.9),
+        rgba(249,109,0,.22) 45%,
+        rgba(249,109,0,.08) 80%
+      );
   }
 
+  /* Reaksi saat klik */
   body.cursor-click .cursor-outline {
-    width: 25px;
-    height: 25px;
-  }
-
-  body.cursor-click .cursor-dot {
-    transform: translate(-50%, -50%) scale(.5);
+    width: 23px;
+    height: 23px;
   }
 }
