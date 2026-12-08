@@ -125,10 +125,12 @@
     </section>
 
     
+
 <section class="aku-section">
     <div class="container">
         <div class="scroll-container">
 
+            <!-- LATAR BELAKANG -->
             <div class="scroll-item">
                 <div class="row align-items-center">
                     <div class="col-md-6">
@@ -144,7 +146,6 @@
                             </p>
                         </div>
                     </div>
-
                     <div class="col-md-6">
                         <div class="aku-img-large"
                             style="background-image: url('images/bg_3.jpeg');">
@@ -153,7 +154,7 @@
                 </div>
             </div>
 
-
+            <!-- TENTANG SAYA -->
             <div class="scroll-item">
                 <div class="row align-items-center">
                     <div class="col-md-6">
@@ -170,7 +171,6 @@
                             </p>
                         </div>
                     </div>
-
                     <div class="col-md-6">
                         <div class="aku-img-large"
                             style="background-image: url('images/bg_6.jpeg');">
@@ -179,7 +179,7 @@
                 </div>
             </div>
 
-
+            <!-- MINAT & KREATIVITAS -->
             <div class="scroll-item">
                 <div class="row align-items-center">
                     <div class="col-md-6">
@@ -197,7 +197,6 @@
                             </p>
                         </div>
                     </div>
-
                     <div class="col-md-6">
                         <div class="aku-img-large"
                             style="background-image: url('images/bg_7.jpeg');">
@@ -206,7 +205,7 @@
                 </div>
             </div>
 
-
+            <!-- FUTSAL -->
             <div class="scroll-item">
                 <div class="row align-items-center">
                     <div class="col-md-6">
@@ -224,35 +223,33 @@
                             </p>
                         </div>
                     </div>
-
                     <div class="col-md-6">
-    <div class="aku-img-large futsal-slider">
-        <div class="futsal-slide active"
-            style="background-image: url('images/bg_4.jpeg');">
-        </div>
+                        <div class="aku-img-large futsal-slider">
+                            <div class="futsal-slide active"
+                                style="background-image: url('images/bg_4.jpeg');">
+                            </div>
+                            <div class="futsal-slide"
+                                style="background-image: url('images/bg_5.jpeg');">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-        <div class="futsal-slide"
-            style="background-image: url('images/bg_5.jpeg');">
-        </div>
-    </div>   <!-- penutup futsal-slider -->
-</div>       <!-- penutup col-md-6 (yang tadi kurang) -->
-</div>       <!-- penutup row (yang tadi kurang) -->
-</div>       <!-- penutup scroll-item (yang tadi kurang) -->
-
-
+            <!-- HOBI -->
             <div class="scroll-item">
                 <div class="row align-items-center">
                     <div class="col-md-6">
                         <div class="heading-section text-left">
-                            <h2 class="mb-4">hobi</h2>
+                            <h2 class="mb-4">Hobi</h2>
                             <p>
-                                Selain futsal saya juga memiliki hobi lain
-                                yaitu bermain billiard. Melalui olahraga ini, saya
-                                belajar tentang kedisiplinan,fokus pada satu tujuan.
+                                Selain futsal, saya juga memiliki hobi lain
+                                yaitu bermain billiard. Melalui olahraga ini,
+                                saya belajar tentang kedisiplinan dan fokus
+                                pada satu tujuan.
                             </p>
                         </div>
                     </div>
-
                     <div class="col-md-6">
                         <div class="aku-img-large"
                             style="background-image: url('images/bg_8.jpeg');">
@@ -264,6 +261,7 @@
         </div>
     </div>
 </section>
+
 
 
 
@@ -346,6 +344,25 @@
   <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
   <script src="js/google-map.js"></script>
   <script src="js/main.js"></script>
+
+document.addEventListener("DOMContentLoaded", function () {
+    const slides = document.querySelectorAll(
+        ".futsal-slider .futsal-slide"
+    );
+
+    if (slides.length > 1) {
+        let currentSlide = 0;
+
+        setInterval(function () {
+            slides[currentSlide].classList.remove("active");
+
+            currentSlide = (currentSlide + 1) % slides.length;
+
+            slides[currentSlide].classList.add("active");
+        }, 3000);
+    }
+});
+
 
   </body>
 </html>
