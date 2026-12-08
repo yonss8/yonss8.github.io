@@ -310,3 +310,23 @@ const screenWidth = document.documentElement.clientWidth;
     width: Math.round(el.getBoundingClientRect().width),
     right: Math.round(el.getBoundingClientRect().right)
 }));
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const slides = document.querySelectorAll(
+        ".futsal-slider .futsal-slide"
+    );
+
+    if (slides.length > 1) {
+        let currentSlide = 0;
+
+        setInterval(function () {
+            slides[currentSlide].classList.remove("active");
+
+            currentSlide = (currentSlide + 1) % slides.length;
+
+            slides[currentSlide].classList.add("active");
+        }, 3000);
+    }
+});
