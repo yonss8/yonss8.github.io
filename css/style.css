@@ -9648,3 +9648,35 @@ img, video, iframe {
     margin-left: 0;
     margin-right: 0;
 }
+
+
+/* Memperbaiki heading pada tampilan mobile */
+@media (max-width: 768px) {
+    .hero-title,
+    .slider-text h1,
+    .home-slider h1 {
+        font-size: clamp(38px, 9vw, 60px) !important;
+        line-height: 1.2 !important;
+        max-width: 100%;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        white-space: normal !important;
+    }
+
+    .hero-title span,
+    .slider-text h1 span,
+    .home-slider h1 span {
+        white-space: normal !important;
+        display: inline;
+    }
+}
+
+/* Khusus HP dengan layar kecil */
+@media (max-width: 480px) {
+    .hero-title,
+    .slider-text h1,
+    .home-slider h1 {
+        font-size: 38px !important;
+        line-height: 1.25 !important;
+    }
+}
