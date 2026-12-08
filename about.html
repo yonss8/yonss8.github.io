@@ -126,6 +126,7 @@
 
     
 
+
 <section class="aku-section">
     <div class="container">
         <div class="scroll-container">
@@ -147,8 +148,16 @@
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="aku-img-large"
-                            style="background-image: url('images/bg_3.jpeg');">
+                        <div class="aku-img-large futsal-slider">
+                            <div class="futsal-slide active"
+                                style="background-image: url('images/bg_3.jpeg');">
+                            </div>
+                            <div class="futsal-slide"
+                                style="background-image: url('images/bg_6.jpeg');">
+                            </div>
+                            <div class="futsal-slide"
+                                style="background-image: url('images/bg_7.jpeg');">
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -172,8 +181,16 @@
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="aku-img-large"
-                            style="background-image: url('images/bg_6.jpeg');">
+                        <div class="aku-img-large futsal-slider">
+                            <div class="futsal-slide active"
+                                style="background-image: url('images/bg_6.jpeg');">
+                            </div>
+                            <div class="futsal-slide"
+                                style="background-image: url('images/bg_3.jpeg');">
+                            </div>
+                            <div class="futsal-slide"
+                                style="background-image: url('images/bg_7.jpeg');">
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -198,8 +215,16 @@
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="aku-img-large"
-                            style="background-image: url('images/bg_7.jpeg');">
+                        <div class="aku-img-large futsal-slider">
+                            <div class="futsal-slide active"
+                                style="background-image: url('images/bg_7.jpeg');">
+                            </div>
+                            <div class="futsal-slide"
+                                style="background-image: url('images/bg_6.jpeg');">
+                            </div>
+                            <div class="futsal-slide"
+                                style="background-image: url('images/bg_3.jpeg');">
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -261,6 +286,7 @@
         </div>
     </div>
 </section>
+
 
 
 
@@ -361,6 +387,19 @@ document.addEventListener("DOMContentLoaded", function () {
             slides[currentSlide].classList.add("active");
         }, 3000);
     }
+});
+
+document.querySelectorAll('.futsal-slider').forEach(slider => {
+    const slides = slider.querySelectorAll('.futsal-slide');
+    let currentIndex = 0;
+
+    setInterval(() => {
+        slides[currentIndex].classList.remove('active');
+
+        currentIndex = (currentIndex + 1) % slides.length;
+
+        slides[currentIndex].classList.add('active');
+    }, 3000);
 });
 
 
