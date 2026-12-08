@@ -330,3 +330,90 @@ document.addEventListener("DOMContentLoaded", function () {
         }, 3000);
     }
 });
+
+
+
+/* =================================
+   CUSTOM CURSOR - DESKTOP ONLY
+================================= */
+
+(function () {
+  const desktopCursor = window.matchMedia(
+    '(hover: hover) and (pointer: fine) and (min-width: 769px)'
+  );
+
+  if (!desktopCursor.matches) return;
+
+  const dot = document.createElement('div');
+  const outline = document.createElement('div');
+
+  dot.className = 'cursor-dot';
+  outline.className = 'cursor-outline';
+
+  document.body.appendChild(dot);
+  document.body.appendChild(outline);
+
+  let mouseX = 0;
+  let mouseY = 0;
+  let outlineX = 0;
+  let outlineY = 0;
+
+  document.addEventListener('mousemove', function (e) {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    dot.style.left = mouseX + 'px';
+    dot.style.top = mouseY + 'px';
+
+    document.body.classList.add('cursor-ready');
+  });
+
+  function animateCursor() {
+    outlineX += (mouseX - outlineX) * 0.15;
+    outlineY += (mouseY - outlineY) * 0.15;
+
+    outline.style.left = outlineX + 'px';
+    outline.style.top = outlineY + 'px';
+
+    requestAnimationFrame(animateCursor);
+  }
+
+  animateCursor();
+
+  // Hover interaction
+  const hoverElements = 'a, button, .services, .portfolio-wrap, img';
+
+  document.addEventListener('mouseover', function (e) {
+    if (e.target.closest(hoverElements)) {
+      document.body.classList.add('cursor-hover');
+    }
+  });
+
+  document.addEventListener('mouseout', function (e) {
+    if (
+      e.target.closest(hoverElements) &&
+      !e.relatedTarget?.closest(hoverElements)
+    ) {
+      document.body.classList.remove('cursor-hover');
+    }
+  });
+
+  // Click interaction
+  document.addEventListener('mousedown', function () {
+    document.body.classList.add('cursor-click');
+  });
+
+  document.addEventListener('mouseup', function () {
+    document.body.classList.remove('cursor-click');
+  });
+
+  // Hide cursor when leaving browser window
+  document.addEventListener('mouseleave', function () {
+    document.body.classList.remove('cursor-ready');
+  });
+
+  document.addEventListener('mouseenter', function () {
+    document.body.classList.add('cursor-ready');
+  });
+
+})();
