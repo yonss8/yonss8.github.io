@@ -9730,3 +9730,70 @@ img, video, iframe {
 .futsal-slider .futsal-slide.active {
     opacity: 1;
 }
+
+
+/* =================================
+   CUSTOM CURSOR - DESKTOP ONLY
+================================= */
+
+@media (hover: hover) and (pointer: fine) and (min-width: 769px) {
+
+  body {
+    cursor: none;
+  }
+
+  a, button, input, textarea, select {
+    cursor: none;
+  }
+
+  .cursor-dot,
+  .cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 99999;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+  }
+
+  .cursor-dot {
+    width: 7px;
+    height: 7px;
+    background: #f96d00;
+    transition: transform .2s ease;
+  }
+
+  .cursor-outline {
+    width: 35px;
+    height: 35px;
+    border: 1px solid #f96d00;
+    transition:
+      width .3s ease,
+      height .3s ease,
+      background .3s ease,
+      border-color .3s ease;
+  }
+
+  body.cursor-ready .cursor-dot,
+  body.cursor-ready .cursor-outline {
+    opacity: 1;
+  }
+
+  body.cursor-hover .cursor-outline {
+    width: 55px;
+    height: 55px;
+    background: rgba(249, 109, 0, .12);
+    border-color: #f96d00;
+  }
+
+  body.cursor-click .cursor-outline {
+    width: 25px;
+    height: 25px;
+  }
+
+  body.cursor-click .cursor-dot {
+    transform: translate(-50%, -50%) scale(.5);
+  }
+}
