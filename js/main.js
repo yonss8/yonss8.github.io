@@ -610,6 +610,3 @@ glow.addColorStop(0.2, 'rgba(20,20,20,0.7)');
 glow.addColorStop(0.5, 'rgba(40,40,40,0.2)');
 glow.addColorStop(1, 'rgba(0,0,0,0)');
 
-ctx.strokeStyle = `rgba(20, 20, 20, ${alpha})`;
-ctx.shadowColor = '#000000';
-ctx.shadowBlur = 15;
