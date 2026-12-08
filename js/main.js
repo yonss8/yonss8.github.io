@@ -588,12 +588,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
 })();
 
-ctx.strokeStyle = `rgba(20, 20, 20, ${life * 0.8})`;
-ctx.shadowColor = '#000000';
+ctx.strokeStyle = `rgba(35, 35, 35, ${life * 0.8})`;
+ctx.shadowColor = '#222222';
 ctx.shadowBlur = 18;
 
-ctx.strokeStyle = `rgba(55, 55, 55, ${life * 0.8})`;
-ctx.shadowColor = '#222222';
+ctx.strokeStyle = `rgba(65, 65, 65, ${life * 0.8})`;
+ctx.shadowColor = '#333333';
 ctx.shadowBlur = 10;
 
 ctx.strokeStyle = `rgba(0, 0, 0, ${life})`;
@@ -605,8 +605,12 @@ const glow = ctx.createRadialGradient(
   mouse.x, mouse.y, 18
 );
 
-glow.addColorStop(0, 'rgba(0,0,0,0.9)');
-glow.addColorStop(0.2, 'rgba(20,20,20,0.7)');
-glow.addColorStop(0.5, 'rgba(40,40,40,0.2)');
+glow.addColorStop(0, 'rgba(20,20,20,0.9)');
+glow.addColorStop(0.2, 'rgba(40,40,40,0.7)');
+glow.addColorStop(0.5, 'rgba(60,60,60,0.2)');
 glow.addColorStop(1, 'rgba(0,0,0,0)');
 
+ctx.strokeStyle = `rgba(45, 45, 45, ${alpha})`;
+ctx.lineWidth = 2 * alpha;
+ctx.shadowColor = '#222222';
+ctx.shadowBlur = 15;
