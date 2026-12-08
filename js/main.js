@@ -587,3 +587,29 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
 })();
+
+ctx.strokeStyle = `rgba(20, 20, 20, ${life * 0.8})`;
+ctx.shadowColor = '#000000';
+ctx.shadowBlur = 18;
+
+ctx.strokeStyle = `rgba(55, 55, 55, ${life * 0.8})`;
+ctx.shadowColor = '#222222';
+ctx.shadowBlur = 10;
+
+ctx.strokeStyle = `rgba(0, 0, 0, ${life})`;
+ctx.shadowColor = '#000000';
+ctx.shadowBlur = 8;
+
+const glow = ctx.createRadialGradient(
+  mouse.x, mouse.y, 0,
+  mouse.x, mouse.y, 18
+);
+
+glow.addColorStop(0, 'rgba(0,0,0,0.9)');
+glow.addColorStop(0.2, 'rgba(20,20,20,0.7)');
+glow.addColorStop(0.5, 'rgba(40,40,40,0.2)');
+glow.addColorStop(1, 'rgba(0,0,0,0)');
+
+ctx.strokeStyle = `rgba(20, 20, 20, ${alpha})`;
+ctx.shadowColor = '#000000';
+ctx.shadowBlur = 15;
