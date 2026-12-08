@@ -9593,3 +9593,53 @@ textarea.form-control {
   100% {
     stroke-dasharray: 89, 200;
     stroke-dashoffset: -136px; } }
+
+
+
+/* =================================
+   RESPONSIVE & HORIZONTAL OVERFLOW
+================================= */
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+img, video, iframe {
+    max-width: 100%;
+}
+
+/* Mencegah elemen Bootstrap melewati layar */
+.container,
+.container-fluid {
+    max-width: 100%;
+}
+
+/* Responsive untuk tablet dan HP */
+@media (max-width: 768px) {
+
+    .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    [class*="col-"] {
+        max-width: 100%;
+    }
+
+    img {
+        height: auto;
+    }
+
+    .contact-section iframe {
+        width: 100%;
+        max-width: 100%;
+    }
+
+}
