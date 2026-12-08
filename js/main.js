@@ -296,3 +296,17 @@
 
 
 })(jQuery);
+
+
+const screenWidth = document.documentElement.clientWidth;
+
+[...document.querySelectorAll("*")].filter(el => {
+    const rect = el.getBoundingClientRect();
+    return rect.right > screenWidth + 1 ||
+           rect.left < -1;
+}).map(el => ({
+    element: el.tagName,
+    class: el.className,
+    width: Math.round(el.getBoundingClientRect().width),
+    right: Math.round(el.getBoundingClientRect().right)
+}));
