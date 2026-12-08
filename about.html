@@ -371,37 +371,62 @@
   <script src="js/google-map.js"></script>
   <script src="js/main.js"></script>
 
+
+<script>
 document.addEventListener("DOMContentLoaded", function () {
-    const slides = document.querySelectorAll(
-        ".futsal-slider .futsal-slide"
-    );
 
-    if (slides.length > 1) {
-        let currentSlide = 0;
+    // Ambil seluruh slideshow pada halaman About
+    const sliders = document.querySelectorAll(".futsal-slider");
 
-        setInterval(function () {
-            slides[currentSlide].classList.remove("active");
+    sliders.forEach(function (slider) {
 
-            currentSlide = (currentSlide + 1) % slides.length;
+        const slides = Array.from(
+            slider.querySelectorAll(".futsal-slide")
+        );
 
-            slides[currentSlide].classList.add("active");
-        }, 3000);
-    }
+        if (slides.length <= 1) return;
+
+        // Preload seluruh foto agar pergantian lebih lancar
+        slides.forEach(function (slide) {
+
+            const background = getComputedStyle(slide).backgroundImage;
+            const match = background.match(/url\(["']?(.*?)["']?\)/);
+
+            if (match && match[1]) {
+                const image = new Image();
+                image.src = match[1];
+            }
+
+        });
+
+        // Tentukan foto pertama
+        let currentIndex = slides.findIndex(function (slide) {
+            return slide.classList.contains("active");
+        });
+
+        if (currentIndex === -1) {
+            currentIndex = 0;
+            slides[0].classList.add("active");
+        }
+
+        // Fungsi pergantian foto
+        function nextSlide() {
+
+            const nextIndex = (currentIndex + 1) % slides.length;
+
+            slides[nextIndex].classList.add("active");
+            slides[currentIndex].classList.remove("active");
+
+            currentIndex = nextIndex;
+        }
+
+        // Satu timer untuk setiap slideshow
+        setInterval(nextSlide, 2500);
+
+    });
+
 });
-
-document.querySelectorAll('.futsal-slider').forEach(slider => {
-    const slides = slider.querySelectorAll('.futsal-slide');
-    let currentIndex = 0;
-
-    setInterval(() => {
-        slides[currentIndex].classList.remove('active');
-
-        currentIndex = (currentIndex + 1) % slides.length;
-
-        slides[currentIndex].classList.add('active');
-    }, 3000);
-});
-
+</script>
 
   </body>
 </html>
