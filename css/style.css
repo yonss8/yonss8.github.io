@@ -9852,3 +9852,29 @@ a:focus,
 .aku-wrap .user-img .quote i {
     color: #fff !important;
 }
+
+/* Mengubah warna kursor menjadi hitam */
+* {
+    cursor: default;
+}
+
+a,
+button,
+.btn,
+input[type="button"],
+input[type="submit"],
+[role="button"] {
+    cursor: pointer;
+}
+
+/* Kursor khusus jika menggunakan custom cursor */
+.mouse-cursor,
+.cursor,
+.cursor-dot,
+.cursor-outline,
+#cursor,
+#cursor-dot,
+#cursor-outline {
+    background-color: #000000 !important;
+    border-color: #000000 !important;
+}
