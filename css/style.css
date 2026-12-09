@@ -9749,3 +9749,158 @@ img, video, iframe {
     overflow: hidden;
   }
 }
+
+
+
+/* =====================================
+   TEMA BARU: GREY / WHITE
+   ===================================== */
+
+:root {
+    --orange: #6c757d;
+    --primary: #6c757d;
+    --warning: #6c757d;
+}
+
+/* Warna link dan aksen */
+a,
+a:hover,
+a:focus,
+.text-primary {
+    color: #6c757d !important;
+}
+
+/* Navbar */
+.ftco-navbar-light .navbar-brand span {
+    color: #6c757d !important;
+}
+
+.ftco-navbar-light .navbar-nav > .nav-item > .nav-link:hover,
+.ftco-navbar-light .navbar-nav > .nav-item.active > a,
+.ftco-navbar-light.scrolled .nav-item.active > a {
+    color: #6c757d !important;
+}
+
+/* Tombol navigasi */
+.ftco-navbar-light .navbar-nav > .nav-item.cta > a,
+.ftco-navbar-light.scrolled .nav-item.cta > a {
+    background: #6c757d !important;
+    color: #fff !important;
+    border-color: #6c757d !important;
+}
+
+/* Background utama */
+.bg-primary {
+    background: #6c757d !important;
+    color: #fff !important;
+}
+
+.bg-primary * {
+    color: #fff !important;
+}
+
+/* Tombol */
+.btn.btn-primary {
+    background: #6c757d !important;
+    border-color: #6c757d !important;
+    color: #fff !important;
+}
+
+.btn.btn-primary:hover {
+    background: #555e64 !important;
+    border-color: #555e64 !important;
+    color: #fff !important;
+}
+
+.btn.btn-primary.btn-outline-primary {
+    background: transparent !important;
+    color: #6c757d !important;
+    border-color: #6c757d !important;
+}
+
+.btn.btn-primary.btn-outline-primary:hover {
+    background: #6c757d !important;
+    color: #fff !important;
+}
+
+/* Bagian intro */
+.ftco-intro h2 span {
+    background: #6c757d !important;
+    color: #fff !important;
+}
+
+/* Kartu layanan */
+.services.active-2,
+.services:hover,
+.services:focus {
+    background: #6c757d !important;
+    color: #fff !important;
+}
+
+.services.active-2 h3,
+.services.active-2 p,
+.services.active-2 .icon span,
+.services:hover h3,
+.services:hover p,
+.services:hover .icon span,
+.services:focus h3,
+.services:focus p,
+.services:focus .icon span {
+    color: #fff !important;
+}
+
+/* Background dekorasi */
+.aside-stretch,
+.aside-stretch:after {
+    background: #6c757d !important;
+}
+
+.aside-stretch {
+    color: #fff !important;
+}
+
+/* Ikon dan elemen dekoratif */
+.ftco-media .icon,
+.media .ftco-icon span,
+.media-custom .media-body .name {
+    color: #6c757d !important;
+}
+
+.aku-wrap .user-img .quote {
+    background: #6c757d !important;
+}
+
+/* Pagination */
+.block-27 ul li.active a,
+.block-27 ul li.active span {
+    background: #6c757d !important;
+    border-color: #6c757d !important;
+    color: #fff !important;
+}
+
+/* Warna hover carousel */
+.owl-carousel.home-slider .owl-nav .owl-prev:hover span:before,
+.owl-carousel.home-slider .owl-nav .owl-next:hover span:before {
+    color: #6c757d !important;
+}
+
+/* Warna hover footer */
+.footer-small-nav > li a:hover,
+.footer-small-nav > li a:focus {
+    color: #6c757d !important;
+}
+
+/* Mengganti warna aksen tambahan */
+.aku-wrap .user-img .quote,
+.bg-primary {
+    background-color: #6c757d !important;
+}
+
+/* Memastikan teks putih pada elemen abu-abu */
+.services.active-2 *,
+.services:hover *,
+.services:focus *,
+.btn-primary,
+.ftco-intro h2 span {
+    color: #fff !important;
+}
