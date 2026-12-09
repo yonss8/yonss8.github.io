@@ -8124,10 +8124,10 @@ a {
   -webkit-transition: .3s all ease;
   -o-transition: .3s all ease;
   transition: .3s all ease;
-  color: #fdcb6e; }
+  color: #6c757d; }
   a:hover, a:focus {
     text-decoration: none;
-    color: #fdcb6e;
+    color: #6c757d;
     outline: none !important; }
 
 h1, h2, h3, h4, h5,
@@ -8138,7 +8138,7 @@ h1, h2, h3, h4, h5,
   font-family: "Lora", serif; }
 
 .text-primary {
-  color: #fdcb6e !important; }
+  color: #6c757d !important; }
 
 .ftco-navbar-light {
   background: transparent !important;
@@ -8158,7 +8158,7 @@ h1, h2, h3, h4, h5,
     color: #fff;
     z-index: 0; }
     .ftco-navbar-light .navbar-brand span {
-      color: #fdcb6e; }
+      color: #6c757d; }
     .ftco-navbar-light .navbar-brand:hover, .ftco-navbar-light .navbar-brand:focus {
       color: #fff; }
     @media (max-width: 991.98px) {
@@ -8179,7 +8179,7 @@ h1, h2, h3, h4, h5,
     letter-spacing: 2px;
     opacity: 1 !important; }
     .ftco-navbar-light .navbar-nav > .nav-item > .nav-link:hover {
-      color: #fdcb6e; }
+      color: #6c757d; }
     @media (max-width: 991.98px) {
       .ftco-navbar-light .navbar-nav > .nav-item > .nav-link {
         padding-left: 0;
@@ -8228,9 +8228,9 @@ h1, h2, h3, h4, h5,
     @media (max-width: 991.98px) {
       .ftco-navbar-light .navbar-nav > .nav-item.cta > a {
         color: #fff;
-        background: #fdcb6e; } }
+        background: #6c757d; } }
   .ftco-navbar-light .navbar-nav > .nav-item.active > a {
-    color: #fdcb6e; }
+    color: #6c757d; }
     @media (max-width: 991.98px) {
       .ftco-navbar-light .navbar-nav > .nav-item.active > a {
         color: #fff; } }
@@ -8254,16 +8254,16 @@ h1, h2, h3, h4, h5,
     -webkit-box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
     box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1); }
     .ftco-navbar-light.scrolled .nav-item.active > a {
-      color: #fdcb6e !important; }
+      color: #6c757d !important; }
     .ftco-navbar-light.scrolled .nav-item.cta > a {
       color: #fff !important;
-      background: #fdcb6e;
+      background: #6c757d;
       border: none !important; }
       .ftco-navbar-light.scrolled .nav-item.cta > a span {
         display: inline-block;
         color: #fff !important; }
     .ftco-navbar-light.scrolled .nav-item.cta.cta-colored span {
-      border-color: #fdcb6e; }
+      border-color: #6c757d; }
     @media (max-width: 991.98px) {
       .ftco-navbar-light.scrolled .navbar-nav {
         background: none;
@@ -8289,7 +8289,7 @@ h1, h2, h3, h4, h5,
       padding-bottom: 0.9rem !important;
       color: #000000 !important; }
       .ftco-navbar-light.scrolled .nav-link.active {
-        color: #fdcb6e !important; }
+        color: #6c757d !important; }
     .ftco-navbar-light.scrolled.awake {
       margin-top: 0px;
       -webkit-transition: .3s all ease-out;
@@ -8454,7 +8454,7 @@ h1, h2, h3, h4, h5,
           .owl-carousel.home-slider .owl-nav .owl-prev:hover span:before, .owl-carousel.home-slider .owl-nav .owl-prev:focus span:before {
             font-size: 20px;
             margin-top: 7px;
-            color: #fdcb6e; }
+            color: #6c757d; }
       .owl-carousel.home-slider .owl-nav .owl-next {
         top: 0 !important;
         right: 0 !important; }
@@ -8467,7 +8467,7 @@ h1, h2, h3, h4, h5,
           .owl-carousel.home-slider .owl-nav .owl-next:hover span:before, .owl-carousel.home-slider .owl-nav .owl-next:focus span:before {
             font-size: 24px;
             margin-top: 7px;
-            color: #fdcb6e; }
+            color: #6c757d; }
     .owl-carousel.home-slider .owl-dots {
       position: absolute;
       left: 0;
@@ -8531,9 +8531,9 @@ h1, h2, h3, h4, h5,
       .slider-text .breadcrumbs span a {
         color: white; }
         .slider-text .breadcrumbs span a:hover, .slider-text .breadcrumbs span a:focus {
-          color: #fdcb6e; }
+          color: #6c757d; }
           .slider-text .breadcrumbs span a:hover i, .slider-text .breadcrumbs span a:focus i {
-            color: #fdcb6e; }
+            color: #6c757d; }
   .slider-text .bread {
     font-weight: 900;
     color: #fff;
@@ -8573,7 +8573,7 @@ h1, h2, h3, h4, h5,
   background: #f8f9fa !important; }
 
 .bg-primary {
-  background: #fdcb6e; }
+  background: #6c757d; }
 
 .bg-black {
   background: #1e1e1e; }
@@ -8590,20 +8590,20 @@ h1, h2, h3, h4, h5,
   .btn:hover, .btn:active, .btn:focus {
     outline: none; }
   .btn.btn-primary {
-    background: #fdcb6e !important;
-    border: 1px solid #fdcb6e !important;
+    background: #6c757d !important;
+    border: 1px solid #6c757d !important;
     color: #fff !important; }
     .btn.btn-primary:hover {
-      border: 1px solid #fdcb6e;
+      border: 1px solid #6c757d;
       background: transparent;
-      color: #fdcb6e; }
+      color: #6c757d; }
     .btn.btn-primary.btn-outline-primary {
-      border: 1px solid #fdcb6e;
+      border: 1px solid #6c757d;
       background: transparent;
-      color: #fdcb6e; }
+      color: #6c757d; }
       .btn.btn-primary.btn-outline-primary:hover {
         border: 1px solid transparent;
-        background: #fdcb6e;
+        background: #6c757d;
         color: #fff; }
   .btn.btn-black {
     background: #000000 !important;
@@ -8631,7 +8631,7 @@ h1, h2, h3, h4, h5,
 .ftco-intro h2 {
   font-size: 60px; }
   .ftco-intro h2 span {
-    background: #fdcb6e; }
+    background: #6c757d; }
 
 .services-section {
   padding: 0; }
@@ -8664,18 +8664,18 @@ h1, h2, h3, h4, h5,
       .services.active .icon span {
         color: #fff; }
     .services.active-2 {
-      background: #fdcb6e;
+      background: #6c757d;
       color: #000000; }
       .services.active-2 .icon span {
         color: #fff; } }
   .services:hover, .services:focus {
-    background: #fdcb6e;
+    background: #6c757d;
     color: #000000; }
     .services:hover .icon span, .services:focus .icon span {
       color: #fff; }
 
 .aside-stretch {
-  background: #fedda0; }
+  background: #6c757d; }
   .aside-stretch:after {
     position: absolute;
     top: 0;
@@ -8683,7 +8683,7 @@ h1, h2, h3, h4, h5,
     bottom: 0;
     content: '';
     width: 360%;
-    background: #fedda0;
+    background: #6c757d;
     border: 1px solid red;
     z-index: -1; }
   @media (max-width: 767.98px) {
@@ -8720,7 +8720,7 @@ textarea.form-control {
   visibility: hidden; }
 
 .bg-primary {
-  background: #fdcb6e !important; }
+  background: #6c757d !important; }
 
 .media-custom {
   background: #fff; }
@@ -8728,7 +8728,7 @@ textarea.form-control {
     font-weight: 500;
     font-size: 16px;
     margin-bottom: 0;
-    color: #fdcb6e; }
+    color: #6c757d; }
   .media-custom .media-body .position {
     font-size: 13px;
     color: #d9d9d9; }
@@ -8818,12 +8818,12 @@ textarea.form-control {
   .footer-small-nav > li a {
     margin: 0 10px 10px 0; }
     .footer-small-nav > li a:hover, .footer-small-nav > li a:focus {
-      color: #fdcb6e; }
+      color: #6c757d; }
 
 .media .ftco-icon {
   width: 100px; }
   .media .ftco-icon span {
-    color: #fdcb6e; }
+    color: #6c757d; }
 
 .ftco-media {
   background: #fff;
@@ -8847,7 +8847,7 @@ textarea.form-control {
   .ftco-media .icon {
     font-size: 50px;
     display: block;
-    color: #fdcb6e; }
+    color: #6c757d; }
   .ftco-media.text-center .ftco-icon {
     margin: 0 auto; }
 
@@ -8867,25 +8867,25 @@ textarea.form-control {
 
 @-webkit-keyframes pulse {
   0% {
-    -webkit-box-shadow: 0 0 0 0 rgba(253, 203, 110, 0.4); }
+    -webkit-box-shadow: 0 0 0 0 rgba(108, 117, 125, 0.4); }
   70% {
-    -webkit-box-shadow: 0 0 0 30px rgba(253, 203, 110, 0); }
+    -webkit-box-shadow: 0 0 0 30px rgba(108, 117, 125, 0); }
   100% {
-    -webkit-box-shadow: 0 0 0 0 rgba(253, 203, 110, 0); } }
+    -webkit-box-shadow: 0 0 0 0 rgba(108, 117, 125, 0); } }
 
 @keyframes pulse {
   0% {
-    -moz-box-shadow: 0 0 0 0 rgba(253, 203, 110, 0.4);
-    -webkit-box-shadow: 0 0 0 0 rgba(253, 203, 110, 0.4);
-    box-shadow: 0 0 0 0 rgba(253, 203, 110, 0.4); }
+    -moz-box-shadow: 0 0 0 0 rgba(108, 117, 125, 0.4);
+    -webkit-box-shadow: 0 0 0 0 rgba(108, 117, 125, 0.4);
+    box-shadow: 0 0 0 0 rgba(108, 117, 125, 0.4); }
   70% {
-    -moz-box-shadow: 0 0 0 30px rgba(253, 203, 110, 0);
-    -webkit-box-shadow: 0 0 0 30px rgba(253, 203, 110, 0);
-    box-shadow: 0 0 0 30px rgba(253, 203, 110, 0); }
+    -moz-box-shadow: 0 0 0 30px rgba(108, 117, 125, 0);
+    -webkit-box-shadow: 0 0 0 30px rgba(108, 117, 125, 0);
+    box-shadow: 0 0 0 30px rgba(108, 117, 125, 0); }
   100% {
-    -moz-box-shadow: 0 0 0 0 rgba(253, 203, 110, 0);
-    -webkit-box-shadow: 0 0 0 0 rgba(253, 203, 110, 0);
-    box-shadow: 0 0 0 0 rgba(253, 203, 110, 0); } }
+    -moz-box-shadow: 0 0 0 0 rgba(108, 117, 125, 0);
+    -webkit-box-shadow: 0 0 0 0 rgba(108, 117, 125, 0);
+    box-shadow: 0 0 0 0 rgba(108, 117, 125, 0); } }
 
 
     
@@ -9259,7 +9259,7 @@ textarea.form-control {
       right: 0;
       width: 40px;
       height: 40px;
-      background: #fdcb6e;
+      background: #6c757d;
       -webkit-border-radius: 50%;
       -moz-border-radius: 50%;
       -ms-border-radius: 50%;
@@ -9379,7 +9379,7 @@ textarea.form-control {
       border-radius: 50%;
       border: 1px solid #cccccc; }
     .block-27 ul li.active a, .block-27 ul li.active span {
-      background: #fdcb6e;
+      background: #6c757d;
       color: #000000;
       border: 1px solid transparent; }
 
@@ -9454,7 +9454,7 @@ textarea.form-control {
     .block-21 .text .heading-1 a {
       color: #000000; }
       .block-21 .text .heading-1 a:hover, .block-21 .text .heading-1 a:active, .block-21 .text .heading-1 a:focus {
-        color: #fdcb6e; }
+        color: #6c757d; }
   .block-21 .text .meta > div {
     display: inline-block;
     font-size: 12px;
@@ -9750,56 +9750,39 @@ img, video, iframe {
   }
 }
 
-
-
 /* =====================================
-   TEMA BARU: GREY / WHITE
+   FINAL THEME OVERRIDE: GREY / WHITE
    ===================================== */
 
-:root {
-    --orange: #6c757d;
-    --primary: #6c757d;
-    --warning: #6c757d;
-}
-
-/* Warna link dan aksen */
-a,
-a:hover,
-a:focus,
-.text-primary {
-    color: #6c757d !important;
-}
-
-/* Navbar */
-.ftco-navbar-light .navbar-brand span {
-    color: #6c757d !important;
-}
-
-.ftco-navbar-light .navbar-nav > .nav-item > .nav-link:hover,
-.ftco-navbar-light .navbar-nav > .nav-item.active > a,
-.ftco-navbar-light.scrolled .nav-item.active > a {
-    color: #6c757d !important;
-}
-
-/* Tombol navigasi */
-.ftco-navbar-light .navbar-nav > .nav-item.cta > a,
-.ftco-navbar-light.scrolled .nav-item.cta > a {
-    background: #6c757d !important;
-    color: #fff !important;
-    border-color: #6c757d !important;
-}
-
-/* Background utama */
-.bg-primary {
+/* Background abu-abu dengan teks putih */
+.bg-primary,
+.services.active-2,
+.services:hover,
+.services:focus,
+.aside-stretch,
+.aside-stretch:after {
     background: #6c757d !important;
     color: #fff !important;
 }
 
-.bg-primary * {
+/* Pastikan seluruh teks pada area abu-abu terbaca putih */
+.bg-primary,
+.bg-primary *,
+.services.active-2 *,
+.services:hover *,
+.services:focus *,
+.aside-stretch,
+.aside-stretch * {
     color: #fff !important;
 }
 
-/* Tombol */
+/* Label judul di bagian intro */
+.ftco-intro h2 span {
+    background: #6c757d !important;
+    color: #fff !important;
+}
+
+/* Tombol utama */
 .btn.btn-primary {
     background: #6c757d !important;
     border-color: #6c757d !important;
@@ -9812,65 +9795,48 @@ a:focus,
     color: #fff !important;
 }
 
+/* Tombol utama versi outline */
 .btn.btn-primary.btn-outline-primary {
     background: transparent !important;
-    color: #6c757d !important;
     border-color: #6c757d !important;
+    color: #6c757d !important;
 }
 
 .btn.btn-primary.btn-outline-primary:hover {
     background: #6c757d !important;
+    border-color: #6c757d !important;
     color: #fff !important;
 }
 
-/* Bagian intro */
-.ftco-intro h2 span {
-    background: #6c757d !important;
-    color: #fff !important;
-}
-
-/* Kartu layanan */
-.services.active-2,
-.services:hover,
-.services:focus {
-    background: #6c757d !important;
-    color: #fff !important;
-}
-
-.services.active-2 h3,
-.services.active-2 p,
-.services.active-2 .icon span,
-.services:hover h3,
-.services:hover p,
-.services:hover .icon span,
-.services:focus h3,
-.services:focus p,
-.services:focus .icon span {
-    color: #fff !important;
-}
-
-/* Background dekorasi */
-.aside-stretch,
-.aside-stretch:after {
-    background: #6c757d !important;
-}
-
-.aside-stretch {
-    color: #fff !important;
-}
-
-/* Ikon dan elemen dekoratif */
-.ftco-media .icon,
-.media .ftco-icon span,
-.media-custom .media-body .name {
+/* Navbar dan tautan aktif */
+.ftco-navbar-light .navbar-brand span,
+.ftco-navbar-light .navbar-nav > .nav-item > .nav-link:hover,
+.ftco-navbar-light .navbar-nav > .nav-item.active > a,
+.ftco-navbar-light.scrolled .nav-item.active > a {
     color: #6c757d !important;
 }
 
-.aku-wrap .user-img .quote {
+.ftco-navbar-light .navbar-nav > .nav-item.cta > a,
+.ftco-navbar-light.scrolled .nav-item.cta > a {
     background: #6c757d !important;
+    border-color: #6c757d !important;
+    color: #fff !important;
 }
 
-/* Pagination */
+/* Ikon, link, dan elemen aksen yang tidak memiliki latar abu-abu */
+a,
+a:hover,
+a:focus,
+.text-primary,
+.ftco-media .icon,
+.media .ftco-icon span,
+.media-custom .media-body .name,
+.footer-small-nav > li a:hover,
+.footer-small-nav > li a:focus {
+    color: #6c757d !important;
+}
+
+/* Pagination aktif: latar abu-abu, teks putih */
 .block-27 ul li.active a,
 .block-27 ul li.active span {
     background: #6c757d !important;
@@ -9878,29 +9844,11 @@ a:focus,
     color: #fff !important;
 }
 
-/* Warna hover carousel */
-.owl-carousel.home-slider .owl-nav .owl-prev:hover span:before,
-.owl-carousel.home-slider .owl-nav .owl-next:hover span:before {
-    color: #6c757d !important;
+/* Ikon kutipan */
+.aku-wrap .user-img .quote {
+    background: #6c757d !important;
 }
 
-/* Warna hover footer */
-.footer-small-nav > li a:hover,
-.footer-small-nav > li a:focus {
-    color: #6c757d !important;
-}
-
-/* Mengganti warna aksen tambahan */
-.aku-wrap .user-img .quote,
-.bg-primary {
-    background-color: #6c757d !important;
-}
-
-/* Memastikan teks putih pada elemen abu-abu */
-.services.active-2 *,
-.services:hover *,
-.services:focus *,
-.btn-primary,
-.ftco-intro h2 span {
+.aku-wrap .user-img .quote i {
     color: #fff !important;
 }
